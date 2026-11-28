@@ -1,0 +1,65 @@
+{
+  "name": "@webship-js/home-assistant-steps",
+  "version": "2.0.0",
+  "description": "Cucumber step definitions for Home Assistant, the open-source home automation platform: signing in and out, devices (turned on and off, their state on their tiles and in their details, the overview's summaries), helpers, automations made from YAML (listed, run, deleted), notifications, the activity, and the REST API with a token, each waiting on what the app shows, never a fixed time. For webship-js.",
+  "main": "tests/step-definitions/home-assistant-support.js",
+  "files": [
+    "tests/step-definitions/",
+    "tests/features/",
+    "assets/",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "test": "cucumber-js --config cucumber.js",
+    "test:dry": "cucumber-js --config cucumber.js --dry-run",
+    "test:examples": "node tests/check-examples.js",
+    "test:paths": "node tests/check-paths.js",
+    "test:must-fail": "node tests/check-must-fail.js",
+    "test:chromium": "BROWSER=chromium cucumber-js --config cucumber.js",
+    "test:firefox": "BROWSER=firefox cucumber-js --config cucumber.js",
+    "test:webkit": "BROWSER=webkit cucumber-js --config cucumber.js",
+    "test:headed": "HEADLESS=false cucumber-js --config cucumber.js",
+    "generate-reports": "generate-reports",
+    "test:fast": "SLOW_MO=0 cucumber-js --config cucumber.js",
+    "site:build": "bash .github/scripts/build-site.sh",
+    "site:remove": "bash .github/scripts/remove-site.sh"
+  },
+  "keywords": [
+    "webship-js",
+    "cucumber",
+    "playwright",
+    "bdd",
+    "step-definitions",
+    "home-assistant",
+    "homeassistant",
+    "home-automation",
+    "smart-home"
+  ],
+  "author": "Webship.co",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/webship/home-assistant-steps.git"
+  },
+  "bugs": {
+    "url": "https://github.com/webship/home-assistant-steps/issues"
+  },
+  "homepage": "https://github.com/webship/home-assistant-steps#readme",
+  "publishConfig": {
+    "access": "public"
+  },
+  "engines": {
+    "node": ">= 24.0"
+  },
+  "peerDependencies": {
+    "webship-js": "^2.0.20"
+  },
+  "devDependencies": {
+    "tsx": "^4.23.0",
+    "webship-js": "^2.0.20"
+  },
+  "overrides": {
+    "@cucumber/cucumber": "^12"
+  }
+}
