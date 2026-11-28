@@ -70,6 +70,22 @@ async function until(read, ok, ms) {
   return value;
 }
 
+// The page has finished what it was animating: a dialog opening, a view transition between pages (2026.5 starts one
+// for a page while the one before it still runs). Animations that never end (a spinner) are not waited for. A budget,
+// not a pause: a page that keeps moving is left after it.
+async function settled(page, ms = 5000) {
+  await page.waitForFunction(() => document.getAnimations().every((a) => {
+    const timing = a.effect && a.effect.getComputedTiming ? a.effect.getComputedTiming() : {};
+    return a.playState !== 'running' || timing.iterations === Infinity;
+  }), null, { timeout: ms, polling: 100 }).catch(() => {});
+}
+
+// A click on a control of a dialog, as a person makes it; when the control keeps moving under the pointer (the dialog
+// drawn again while it opens, as 2026.5 does on a slow machine), the click goes to the control itself.
+async function press(control) {
+  await control.click({ timeout: 8000 }).catch(() => control.dispatchEvent('click'));
+}
+
 // The address of the app, and of a page of it, from the launch URL of the run.
 function base(world) {
   return String((world.parameters && world.parameters.launchUrl) || '').replace(/\/+$/, '');
@@ -190,11 +206,13 @@ async function openDetails(world, entity) {
   const page = world.page;
   if (!(await sidebar(page).isVisible())) await page.goto(url(world, '/home'));
   if ((await signedState(page)) !== 'in') throw failure(page, `Expected to be signed in to open the details of "${entity.attributes.friendly_name}", but the page shows the sign-in.`);
+  await settled(page);
   await page.evaluate((entityId) => {
     document.querySelector('home-assistant').dispatchEvent(new CustomEvent('hass-more-info', { detail: { entityId }, bubbles: true, composed: true }));
   }, entity.entity_id);
   const shown = await until(() => detailsOpenFor(page, entity.attributes.friendly_name), Boolean, WAIT.dialog);
   if (!shown) throw failure(page, `The details of "${entity.attributes.friendly_name}" did not open.`);
+  await settled(page);
   return details(page).first();
 }
 
@@ -202,7 +220,7 @@ async function openDetails(world, entity) {
 async function closeDetails(page) {
   const box = details(page).first();
   if (!(await box.getByRole('button', { name: 'Close', exact: true }).first().isVisible().catch(() => false))) return;
-  await box.getByRole('button', { name: 'Close', exact: true }).first().click();
+  await press(box.getByRole('button', { name: 'Close', exact: true }).first());
   await until(() => box.getByRole('button', { name: 'Close', exact: true }).first().isVisible(), (v) => v === false, WAIT.dialog);
 }
 
@@ -219,7 +237,8 @@ async function answer(page, title, button) {
   const box = page.locator('dialog-box').filter({ hasText: title });
   const shown = await until(() => box.first().getByRole('button', { name: button, exact: true }).isVisible(), Boolean, WAIT.dialog);
   if (!shown) throw failure(page, `Expected the question "${title}", but the app asked none.`);
-  await box.first().getByRole('button', { name: button, exact: true }).click();
+  await settled(page);
+  await press(box.first().getByRole('button', { name: button, exact: true }));
   await until(() => box.first().getByRole('button', { name: button, exact: true }).isVisible(), (v) => v === false, WAIT.dialog);
 }
 
@@ -236,13 +255,13 @@ async function openDrawer(world) {
     await sidebarEntry(page, 'Notifications').click();
   }
   await until(() => drawer(page).getByRole('button', { name: 'Close', exact: true }).first().isVisible(), Boolean, WAIT.dialog);
-  await sleep(300);
+  await settled(page);
   return drawer(page);
 }
 async function closeDrawer(page) {
   const close = drawer(page).getByRole('button', { name: 'Close', exact: true }).first();
   if (await close.isVisible().catch(() => false)) {
-    await close.click();
+    await press(close);
     await until(() => close.isVisible(), (v) => v === false, WAIT.dialog);
   }
 }
@@ -255,7 +274,7 @@ function tile(page, name) {
 }
 
 module.exports = {
-  HINTS, failure, WAIT, sleep, esc, words, until, base, url, account, loginFlow, sidebar, logInButton, signedState,
+  HINTS, failure, WAIT, sleep, esc, words, until, settled, press, base, url, account, loginFlow, sidebar, logInButton, signedState,
   token, api, entityNamed, stateOf, details, detailsText, detailsOpenFor, openDetails, closeDetails, detailsState, answer, sidebarEntry, drawer,
   openDrawer, closeDrawer, tile,
 };

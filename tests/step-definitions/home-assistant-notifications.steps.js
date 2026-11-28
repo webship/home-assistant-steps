@@ -45,7 +45,7 @@ When(/^(?:I |we )?dismiss the smart home's notification "([^"]*)"$/, async funct
     await h.closeDrawer(page);
     throw h.failure(page, `Expected a notification "${text}" to dismiss, but there is none.`);
   }
-  await one.getByRole('button', { name: 'Dismiss', exact: true }).click();
+  await h.press(one.getByRole('button', { name: 'Dismiss', exact: true }));
   const gone = await h.until(async () => (await item(box, text).count()) === 0, Boolean, h.WAIT.state);
   await h.closeDrawer(page);
   if (!gone) throw h.failure(page, `Expected the notification "${text}" to go once dismissed, but it stayed.`);

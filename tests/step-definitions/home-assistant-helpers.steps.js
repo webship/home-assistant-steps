@@ -56,10 +56,11 @@ When(/^(?:I |we )?delete the helper "([^"]*)"$/, async function (name) {
   const page = this.page;
   const entity = await h.entityNamed(this, name, 'input_boolean');
   const box = await h.openDetails(this, entity);
-  await box.getByRole('button', { name: 'Settings', exact: true }).first().click();
+  await h.press(box.getByRole('button', { name: 'Settings', exact: true }).first());
   const del = box.getByRole('button', { name: 'Delete', exact: true }).first();
   if (!(await h.until(() => del.isVisible(), Boolean, h.WAIT.dialog))) throw h.failure(page, `Expected the settings of "${name}" to offer Delete, but they do not.`);
-  await del.click();
+  await h.settled(page);
+  await h.press(del);
   await h.answer(page, 'Delete entity', 'Delete');
   const gone = await h.until(async () => (await h.api(this, 'GET', `/api/states/${entity.entity_id}`)).status, (s) => s === 404, h.WAIT.state);
   if (gone !== 404) throw h.failure(page, `Expected the helper "${name}" to be gone, but the app still has it.`);

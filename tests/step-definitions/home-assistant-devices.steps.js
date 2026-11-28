@@ -28,8 +28,8 @@ When(/^(?:I |we )?turn "([^"]*)" (on|off)$/, async function (name, want) {
   const box = await h.openDetails(this, entity);
   const explicit = box.getByRole('button', { name: want === 'on' ? 'Turn on' : 'Turn off', exact: true });
   const toggle = box.getByRole('switch', { name: 'Toggle', exact: true }).or(box.getByRole('button', { name: 'Toggle', exact: true }));
-  if (await explicit.count()) await explicit.first().click();
-  else if (await toggle.count()) await toggle.first().click();
+  if (await explicit.count()) await h.press(explicit.first());
+  else if (await toggle.count()) await h.press(toggle.first());
   else throw h.failure(page, `The details of "${name}" have no control to turn it ${want}.`, { hint: 'lights, switches, fans and toggle helpers turn on and off; a lock, a cover or a media player has controls of its own.' });
   const now = await h.until(async () => (await h.stateOf(this, entity.entity_id) || {}).state, (s) => s === ON_OFF[want], h.WAIT.state);
   if (now !== ON_OFF[want]) throw h.failure(page, `Expected "${name}" to be ${want}, but the app says "${now}".`);
