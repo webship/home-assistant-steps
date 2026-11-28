@@ -210,9 +210,11 @@ smart home's notifications"), and the listing again found none of its phrases in
 
 Home Assistant is used as it ships. Read while the steps were written, left as they are and not filed:
 
-1. **The sign-in fields' labels are slotted into their shadow DOM** (`wa-input`): their `<label>`'s own text is empty,
-   so a lookup by label finds no field, while the field's accessible name is "Username". webship-js's own
-   `I fill in "Username" with "…"` finds none there; this pack fills the sign-in form by its fields' roles, and a wrong
+1. **On Home Assistant 2026.5.4, the sign-in fields' labels are slotted into their shadow DOM** (`wa-input`): their
+   `<label>`'s own text is empty, so a lookup by label finds no field, while the field's accessible name is
+   "Username". webship-js's own `I fill in "Username" with "…"` finds none there (webship/webship-js#673 proposes the
+   field's accessible name as a way in). 2026.11.3 draws the same fields in the light DOM with a real `<label>`, and
+   webship-js's own fill works there. This pack fills the sign-in form by its fields' roles on both lines, and a wrong
    password has a step of its own.
 2. **Home Assistant 2026.5.4's pages raise "Transition was skipped. New ViewTransition started"** (and log "Failure
    writing unhandled promise rejection to system log") when a page opens while the one before it still draws its view
