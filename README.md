@@ -275,6 +275,10 @@ Every page a step touches was opened in a real browser first and read while it c
 questions are named, where the notifications drawer is, what the activity says. The steps were written from that, and
 are proven on Home Assistant 2026.11.3 and 2026.5.4, in English, with Chromium.
 
+## Sponsor
+
+Webship-js, its step packs, Webship Workspace and its plugins are free and open source. If they help your team, please [sponsor Webship](https://webship.co/sponsor). Sponsorship keeps them working with every new release of the platforms they test.
+
 ## License
 
 MIT
