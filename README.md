@@ -1,5 +1,9 @@
 # home-assistant-steps
 
+<!-- links:start -->
+**Links:** [npm](https://www.npmjs.com/package/@webship-js/home-assistant-steps) · [GitHub](https://github.com/webship/home-assistant-steps) · [Issues](https://github.com/webship/home-assistant-steps/issues) · [Releases](https://github.com/webship/home-assistant-steps/releases) · [Docs](https://webship.co/docs/webship-js/2.0.x/home-assistant-step-definitions) · [Webship-js](https://webship.co/docs/webship-js/2.0.x)
+<!-- links:end -->
+
 <p align="center"><img src="https://raw.githubusercontent.com/webship/home-assistant-steps/2.0.x/assets/logo.svg" alt="Home Assistant logo" width="96"></p>
 
 Cucumber step definitions for Home Assistant, the open-source home automation platform, for
@@ -21,7 +25,7 @@ app: they say "the smart home".
 ## Install
 
 ```bash
-npm install --save-dev @webship-js/home-assistant-steps
+npm install --save-dev webship-js @webship-js/home-assistant-steps
 ```
 
 List its step definitions in `cucumber.js`, after webship-js's own, and name the account in its world parameters, its
@@ -188,6 +192,18 @@ page opens while the one before it still draws its view transition, so that site
 | `When I call the service "domain.service" [on "entity.id"]` | `POST /api/services/<domain>/<service>`; its answer must be 200 |
 | `Then the entity "entity.id" should be "…"` | `GET /api/states/<id>`, waited for |
 | `When I make the notification "…"` | `persistent_notification.create`, its title and message the text |
+
+## Users and roles
+
+The accounts this suite signs in as, each with a real role of Home Assistant (the build makes them with its own tools).
+
+| User | Role in Home Assistant | What they can do |
+| --- | --- | --- |
+| `admin` | owner (administrator) | Everything |
+
+More roles: planned (`user`).
+
+Roles as Home Assistant documents them: https://www.home-assistant.io/docs/configuration/user-configuration/
 
 ## The test account
 
