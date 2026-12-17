@@ -1,6 +1,6 @@
 {
   "name": "@webship-js/home-assistant-steps",
-  "version": "2.0.1",
+  "version": "2.0.2",
   "description": "Cucumber step definitions for Home Assistant, the open-source home automation platform: signing in and out, devices (turned on and off, their state on their tiles and in their details, the overview's summaries), helpers, automations made from YAML (listed, run, deleted), notifications, the activity, and the REST API with a token, each waiting on what the app shows, never a fixed time. For webship-js.",
   "main": "tests/step-definitions/home-assistant-support.js",
   "files": [
